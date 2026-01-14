@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Theme",
+    "settings": [
+      { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#7CFF00" },
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "image_picker", "id": "hero_image", "label": "Hero background" }
+    ]
+  },
+  {
+    "name": "Homepage",
+    "settings": [
+      { "type": "text", "id": "homepage_heading", "label": "Homepage heading", "default": "KAIDRA FABRICATION" }
+    ]
+  }
+]

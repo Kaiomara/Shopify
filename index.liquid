@@ -1,0 +1,40 @@
+{% section 'hero' %}
+<section class="container">
+  <h2 style="font-weight:900; margin-top:1.25rem;">Featured Products</h2>
+  <div class="products" aria-live="polite">
+    {% paginate collections.frontpage.products by 9 %}
+      {% for product in collections.frontpage.products %}
+        <article class="card" itemscope itemtype="http://schema.org/Product">
+          <a href="{{ product.url }}" style="display:block;">
+            <div class="product__media">
+              {% if product.featured_image %}
+                <img src="{{ product.featured_image | img_url: '800x' }}" alt="{{ product.title }}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;" />
+              {% else %}
+                <div style="padding:1rem;">{{ product.title | upcase }}</div>
+              {% endif %}
+            </div>
+          </a>
+
+          <div class="product__body">
+            <a href="{{ product.url }}" style="color:inherit; text-decoration:none;">
+              <div class="product__name">{{ product.title }}</div>
+            </a>
+            <div class="product__meta">{{ product.vendor }} · {{ product.type }}</div>
+            <div class="product__price">{{ product.price | money }}</div>
+            <div style="margin-top:.75rem;">
+              <a class="btn" href="{{ product.url }}">View</a>
+              <a class="btn btn--primary" href="/cart/add?id={{ product.variants.first.id }}">Add to cart</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    {% endpaginate %}
+  </div>
+</section>
+
+<section class="container">
+  <div class="card" style="margin-top:1.25rem;">
+    <h3 style="margin:0 0 .5rem 0;">Custom Fabrication</h3>
+    <p style="margin:0; color:var(--muted);">Precision CNC, laser cutting, & assembly. Industrial finishes and small-batch runs available.</p>
+  </div>
+</section>

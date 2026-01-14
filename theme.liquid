@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ shop.locale }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{% if page_title %}{{ page_title }} — {% endif %}{{ shop.name }}</title>
+
+    <!-- Theme stylesheet -->
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    {% if shop.favicon %}<link rel="icon" href="{{ shop.favicon | img_url: '32x32' }}" />{% endif %}
+    {{ content_for_header }}
+  </head>
+
+  <body>
+    {% section 'header' %}
+    <main id="MainContent">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    {{ content_for_footer }}
+  </body>
+</html>
